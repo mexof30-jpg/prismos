@@ -11,6 +11,6 @@ jobs:
       - run: docker run --rm --privileged -v "$PWD:/src" -w /src debian:trixie sh ./build.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: prismos-iso
-          path: prismos.iso
+          name: glasswave-iso
+          path: glasswave.iso
           compression-level: 0

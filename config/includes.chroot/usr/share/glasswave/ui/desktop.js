@@ -1,6 +1,6 @@
 'use strict';
 const $ = s => document.querySelector(s);
-const send = (cmd, arg) => window.webkit?.messageHandlers?.prism?.postMessage(JSON.stringify({ cmd, arg }));
+const send = (cmd, arg) => window.webkit?.messageHandlers?.glasswave?.postMessage(JSON.stringify({ cmd, arg }));
 const cv = $('canvas');
 
 // ---- glass renderer ----
@@ -145,7 +145,7 @@ cv.onclick = close;
 for (const b of document.querySelectorAll('[data-action]')) b.onclick = () => { send('action', b.dataset.action); close(); };
 
 let dockKey = '';
-window.prism = {
+window.glasswave = {
   openLauncher,
   init(d) { apps = d.apps; $('#install').hidden = !d.live; fill(); redraw(); },
   state(s) {

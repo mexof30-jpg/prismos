@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""PrismOS desktop: a desktop-type GTK window showing ui/index.html, plus the few system actions the UI may ask for."""
+"""Glasswave OS desktop: a desktop-type GTK window showing ui/index.html, plus the few system actions the UI may ask for."""
 import json, os, pathlib, shutil, signal, subprocess
 import gi
 gi.require_version("Gtk", "3.0")
@@ -7,7 +7,7 @@ gi.require_version("WebKit2", "4.1")
 from gi.repository import Gdk, Gio, GLib, Gtk, WebKit2
 
 UI = pathlib.Path(__file__).resolve().parent / "ui" / "index.html"
-TITLE = "PrismShell"
+TITLE = "GlasswaveShell"
 ACTIONS = {
     "files": ["pcmanfm"], "terminal": ["lxterminal"], "browser": ["firefox-esr"], "editor": ["mousepad"],
     "network": ["lxterminal", "-e", "nmtui"], "sound": ["pavucontrol"], "install": ["install-debian"],
@@ -24,8 +24,8 @@ class Shell:
     def __init__(self):
         self.apps = {a.get_id(): a for a in Gio.AppInfo.get_all() if a.should_show() and a.get_id()}
         manager = WebKit2.UserContentManager()
-        manager.register_script_message_handler("prism")
-        manager.connect("script-message-received::prism", self.on_message)
+        manager.register_script_message_handler("glasswave")
+        manager.connect("script-message-received::glasswave", self.on_message)
         self.view = WebKit2.WebView.new_with_user_content_manager(manager)
         settings = self.view.get_settings()
         settings.set_enable_webgl(True)
@@ -55,7 +55,7 @@ class Shell:
         return False
 
     def js(self, call, data):
-        code = f"window.prism && prism.{call}({json.dumps(data)})"
+        code = f"window.glasswave && glasswave.{call}({json.dumps(data)})"
         self.view.evaluate_javascript(code, -1, None, None, None, None, None)
 
     def summon(self):
