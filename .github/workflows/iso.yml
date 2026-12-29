@@ -1,0 +1,16 @@
+name: Build ISO
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker run --rm --privileged -v "$PWD:/src" -w /src debian:trixie sh ./build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prismos-iso
+          path: prismos.iso
+          compression-level: 0

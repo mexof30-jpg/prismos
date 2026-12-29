@@ -1,0 +1,18 @@
+#!/bin/sh
+# Keep windows clear of the bar and dock, and bind Super+Space to the launcher.
+set -e
+python3 - <<'PY'
+import re
+p = "/etc/xdg/openbox/rc.xml"
+s = open(p).read()
+s, a = re.subn(r"<margins>.*?</margins>", "<margins><top>48</top><bottom>96</bottom><left>0</left><right>0</right></margins>", s, flags=re.S)
+s, b = re.subn(r"<keyboard>", '<keyboard>\n<keybind key="W-space"><action name="Execute"><command>pkill -USR1 -f /usr/share/prism/shell.py</command></action></keybind>', s, count=1)
+if not a:
+    s = s.replace("</openbox_config>", "<margins><top>48</top><bottom>96</bottom><left>0</left><right>0</right></margins>\n</openbox_config>")
+assert b == 1 and "<bottom>96</bottom>" in s, "openbox rc.xml layout changed"
+open(p, "w").write(s)
+PY
+chmod +x /usr/local/bin/prism-shell
+printf 'NAME="PrismOS"\nPRETTY_NAME="PrismOS 0.1 (based on Debian)"\nID=prismos\nID_LIKE=debian\nVERSION_ID="0.1"\nVERSION_CODENAME=trixie\n' > /etc/os-release.prism
+cp /etc/os-release.prism /usr/lib/os-release
+rm /etc/os-release.prism
